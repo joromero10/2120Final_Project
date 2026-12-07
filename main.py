@@ -82,12 +82,12 @@ if not set_1 or not set_2:
 
 # Generate Venn diagram
 
-fig, ax = plt.subplots()
+fig, ax = plt.subplots() # creates the figure and axes
 
 # Load set 3 venn diagram if it's inputted 
 
 if set_3:
-   v = venn3([set_1, set_2, set(set_3)], ('Set 1', 'Set 2', 'Set 3'), ax=ax)
+   v = venn3([set_1, set_2, set(set_3)], ('Set 1', 'Set 2', 'Set 3'), ax=ax) # creating a three-set venn diagram and storing the result
 else:
     v = venn2([set_1, set_2], ('Set 1', 'Set 2'), ax=ax)
 for text in v.subset_labels:
@@ -127,7 +127,7 @@ col1, col2, col3 = st.columns(3)
 col1.metric("Set 1 Length", len(set_1))
 col2.metric("Set 2 Length", len(set_2))
 if set_3:
-    col3.metric("Set 3", len(set(set_3)))
+    col3.metric("Set 3 Length", len(set(set_3)))
 
 st.subheader("Union")
 st.info(f"{sorted(union)}")
