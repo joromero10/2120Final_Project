@@ -2,44 +2,86 @@ import streamlit as st
 from matplotlib_venn import venn2, venn3
 import matplotlib.pyplot as plt
 
+
 # Sidebar inputs for sets
 st.title("Sets Calculator")
-st.sidebar.header("Input Sets")
-set_a = set(st.sidebar.text_area("Set A (comma-separated):").split(","))
-set_b = set(st.sidebar.text_area("Set B (comma-separated):").split(","))
-set_c = st.sidebar.text_area("Set C (optional, comma-separated):", "").split(",")
+st.write("Enter a set of numbers, chars, or words to appear on the Venn diagram. You can enter either 2 or 3 sets.")
+st.sidebar.header("Input Sets: ALL MUST BE COMMA-SEPERATED")
+set_1 = set(st.sidebar.text_area("Set 1:").split(","))
+set_2 = set(st.sidebar.text_area("Set 2:").split(","))
+set_3 = st.sidebar.text_area("Set 3 (optional):", "").split(",")
 # add add button and remove button for future sets
 # TO DO: WRITE THIS CODE
 
-# if st.sidebar.button("Add New Set"):
 
 # Generate Venn diagram
+
 fig, ax = plt.subplots()
-if set_c and any(set_c):
-    venn3([set_a, set_b, set(set_c)], ('Set A', 'Set B', 'Set C'), ax=ax)
+if set_3 and any(set_3):
+    venn3([set_1, set_2, set(set_3)], ('Set 1', 'Set 2', 'Set 3'), ax=ax)
 else:
-    venn2([set_a, set_b], ('Set A', 'Set B'), ax=ax)
-
-# remove numbers from the diagram not set A, B, or C 
-# TO DO: WRITE THIS CODE 
-
-
-union = set_a | set_b | set(set_c) if set_c and any(set_c) else set_a | set_b
-intersection = set_a & set_b & set(set_c) if set_c and any(set_c) else set_a & set_b
-difference = set_a - set_b - set(set_c) if set_c and any(set_c) else set_a - set_b
-st.write("Union:", union)
-st.write("Intersection:", intersection)
-st.write("Difference:", difference)
-st.write("Proper subset of A and B:", set_a < set_b)
-st.write("Proper subset of B and A:", set_b < set_a)
+    venn2([set_1, set_2], ('Set 1', 'Set 2'), ax=ax)
 
 # Display the diagram
+
 st.pyplot(fig)
 
-with st.bottom:
-    st.write("CSI 2120 - Final Project Joannie Texta-Romero & Minh-Minh Neang")
+# operations of union, intersection and cartesion product. 
+
+union = set_1 | set_2 | set(set_3) if set_3 and any(set_3) else set_1 | set_2
+intersection = set_1 & set_2 & set(set_3) if set_3 and any(set_3) else set_1 & set_2
+cartesian_product_a_b = {(a, b) for a in set_1 for b in set_2}
+cartesian_product_b_a = {(a, b) for a in set_2 for b in set_1}
+if set_3 and any(set_3):
+    cartesian_product_a_c =  {(a, b) for a in set_1 for b in set_3}
+    cartesian_product_c_a =  {(a, b) for a in set_3 for b in set_1}
+    cartesian_product_b_c =  {(a, b) for a in set_2 for b in set_3}
+    cartesian_product_c_b =  {(a, b) for a in set_3 for b in set_2}
 
 
+# print the results of the operants
+
+st.write("Set theory analysis report:")
+st.write("Union:", union)
+st.write("Intersection:", intersection)
+st.write("Proper subset of 1 and 2:", set_1 < set_2)
+st.write("Proper subset of 2 and 1:", set_2 < set_1)
+if set_3 and any(set_3):
+    st.write("Proper subset of Set 1 and Set 3:", set_1 < set(set_3))
+    st.write("Proper subset of Set 2 and Set 3:", set_2 < set(set_3))
+st.write("Cartesian product Set 1 x Set 2:", cartesian_product_a_b)
+st.write("Cartesian product Set 2 x Set 1", cartesian_product_b_a )
+if set_3 and any (set_3):
+    st.write("Cartesian product Set 1 x Set 3 :", cartesian_product_a_c)
+    st.write("Cartesian product Set 3 x Set 1", cartesian_product_c_a )
+    st.write("Cartesian product Set 2 x Set 3:", cartesian_product_b_c)
+    st.write("Cartesian product Set 3 x Set 2", cartesian_product_c_b)
+
+
+st.write("Difference", set_1 - set_2 if set_1 - set_2 else "No difference")
+
+st.write("Set 1 Length =", len(set_1))
+st.write("Set 2 Length =", len(set_2))
+if set_3 and any(set_3):
+    st.write("|Set 3| =", len(set(set_3)))
+
+
+
+
+    
+
+
+# Credits 
+
+with st.divider():
+    st.caption("CSI 2120 - Final Project Joannie Texta-Romero & Minh-Minh Neang")
+
+
+
+
+# to do write CSS for app
+
+# write formal documentation
 
 
 
