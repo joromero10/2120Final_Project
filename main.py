@@ -2,6 +2,47 @@ import streamlit as st
 from matplotlib_venn import venn2, venn3
 import matplotlib.pyplot as plt
 
+#  CSS for the website
+st.markdown("""
+<style>
+
+/* Main page */
+.stApp {
+    background-color: #13293D;
+    color: white;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background-color: #183652;
+}
+
+/* Title */
+h1 {
+    color: #E8F1F2 !important;
+    text-align: center;
+}
+
+/* Headers */
+h2, h3 {
+    color: #679CD0 !important;
+}
+
+/* Regular text */
+p, label, div {
+    color: white;
+}
+
+/* Metrics */
+[data-testid="metric-container"] {
+    background-color: #183652;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
 
 st.title("Sets Calculator")
 st.write("Enter a set of numbers, chars, or words to appear on the Venn diagram. You can enter either 2 or 3 sets.")
@@ -39,10 +80,12 @@ fig, ax = plt.subplots()
 # Load set 3 venn diagram if it's inputted 
 
 if set_3:
-    venn3([set_1, set_2, set(set_3)], ('Set 1', 'Set 2', 'Set 3'), ax=ax)
+   v = venn3([set_1, set_2, set(set_3)], ('Set 1', 'Set 2', 'Set 3'), ax=ax)
 else:
     v = venn2([set_1, set_2], ('Set 1', 'Set 2'), ax=ax)
-
+for text in v.subset_labels:
+    if text:
+        text.set_text('')
 
 # Display the diagram
 
@@ -63,7 +106,7 @@ if set_3:
 
 # Print the results of the operations
 
-st.subheader("Set theory analysis report:")
+st.header("Set theory analysis report:")
 # length of set
 col1, col2, col3 = st.columns(3)
 col1.metric("Set 1 Length", len(set_1))
@@ -71,28 +114,43 @@ col2.metric("Set 2 Length", len(set_2))
 if set_3:
     col3.metric("Set 3", len(set(set_3)))
 
-st.write("Union")
-st.info(f"{union}")
+st.subheader("Union")
+st.info(f"{sorted(union)}")
 if intersection:
-    st.info(f"Intersection:  {intersection}")
+    st.subheader("Intersection")
+    st.info(f"{intersection}")
 else:
-    st.info(f"Intersection: No Intersection")
-
-st.info(f"Proper subset of 1 and 2: {set_1 < set_2}")
-st.info(f"Proper subset of 2 and 1: {set_2 < set_1}")
+    st.subheader("Intersection")
+    st.info(f"No Intersection")
+    
+st.subheader("Proper subset of 1 and 2")
+st.info(f"{set_1 < set_2}")
+st.subheader("Proper subset of 2 and 1")
+st.info(f"{set_2 < set_1}")
 if set_3:
-    st.success(f"Proper subset of Set 1 and Set 3:  {set_1 < set(set_3)}")
-    st.success(f"Proper subset of Set 2 and Set 3:  {set_2 < set(set_3)}")
-st.info(f"Cartesian product Set 1 x Set 2: {cartesian_product_a_b}")
-st.info(f"Cartesian product Set 2 x Set 1: {cartesian_product_b_a}" )
+    st.subheader("Proper subset of 1 and 3")
+    st.success(f"{set_1 < set(set_3)}")
+    st.subheader("Proper subset of 2 and 3")
+    st.success(f"{set_2 < set(set_3)}")
+
+st.subheader("Cartesian product 1 x 2 ")
+st.info(f" {cartesian_product_a_b}")
+st.subheader("Cartesian product 2 x 1 ")
+st.info(f"{cartesian_product_b_a}" )
+
 if set_3 and any (set_3):
-    st.success(f"Cartesian product Set 1 x Set 3 : {cartesian_product_a_c}")
-    st.success(f"Cartesian product Set 3 x Set 1: {cartesian_product_c_a}" )
-    st.success(f"Cartesian product Set 2 x Set 3: {cartesian_product_b_c}")
-    st.success(f"Cartesian product Set 3 x Set 2: {cartesian_product_c_b}")
+    st.subheader("Cartesian product 1 x 3 ")
+    st.success(f"{cartesian_product_a_c}")
+    st.subheader("Cartesian product 3 x 1 ")
+    st.success(f"{cartesian_product_c_a}" )
+    st.subheader("Cartesian product 2 x 3 ")
+    st.success(f"{cartesian_product_b_c}")
+    st.subheader("Cartesian product 3 x 2 ")
+    st.success(f"{cartesian_product_c_b}")
 
 # do difference for set 3
-st.write("Difference", set_1 - set_2 if set_1 - set_2 else "No difference")
+st.subheader("Difference")
+# st.info(f"Difference", set_1 - set_2 if set_1 - set_2 else "No difference")
 
 
 
@@ -105,8 +163,6 @@ with st.divider():
 
 
 
-
-# to do write CSS for app
 
 
 
