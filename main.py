@@ -102,6 +102,14 @@ if set_3:
     cartesian_product_c_a =  {(a, b) for a in sorted(set_3) for b in sorted(set_1)}
     cartesian_product_b_c =  {(a, b) for a in sorted(set_2) for b in sorted(set_3)}
     cartesian_product_c_b =  {(a, b) for a in sorted(set_3) for b in sorted(set_2)}
+difference_a_b = set_1 - set_2
+difference_b_a = set_2 - set_1
+if set_3:
+    difference_a_c = set_1 - set_3
+    difference_c_a = set_3 - set_1
+    difference_b_c = set_2 - set_3
+    difference_c_b = set_3 - set_2
+
 
 
 # Print the results of the operations
@@ -138,7 +146,7 @@ st.info(f" {cartesian_product_a_b}")
 st.subheader("Cartesian product 2 x 1 ")
 st.info(f"{cartesian_product_b_a}" )
 
-if set_3 and any (set_3):
+if set_3:
     st.subheader("Cartesian product 1 x 3 ")
     st.success(f"{cartesian_product_a_c}")
     st.subheader("Cartesian product 3 x 1 ")
@@ -148,9 +156,34 @@ if set_3 and any (set_3):
     st.subheader("Cartesian product 3 x 2 ")
     st.success(f"{cartesian_product_c_b}")
 
-# do difference for set 3
-st.subheader("Difference")
-# st.info(f"Difference", set_1 - set_2 if set_1 - set_2 else "No difference")
+st.subheader("Difference: Set 1 − Set 2")
+
+if difference_a_b:
+    st.info(f"{sorted(difference_a_b)}")
+else:
+    st.info("No difference")
+
+st.subheader("Difference: Set 2 − Set 1")
+
+if difference_b_a:
+    st.info(f"{sorted(difference_b_a)}")
+else:
+    st.info("No difference")
+if set_3:
+    st.subheader("Difference: Set 1 − Set 3")
+    st.info(
+        sorted(difference_a_c)
+        if difference_a_c
+        else "No difference"
+    )
+
+    st.subheader("Difference: Set 3 − Set 1")
+    st.info(
+        sorted(difference_c_a)
+        if difference_c_a
+        else "No difference"
+    )
+
 
 
 
