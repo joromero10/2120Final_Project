@@ -32,7 +32,6 @@ if not set_1 or not set_2:
     st.stop()
 
 
-
 # Generate Venn diagram
 
 fig, ax = plt.subplots()
@@ -53,41 +52,49 @@ st.pyplot(fig)
 
 union = set_1 | set_2 | set(set_3) if set_3 and any(set_3) else set_1 | set_2
 intersection = set_1 & set_2 & set(set_3) if set_3 and any(set_3) else set_1 & set_2
-cartesian_product_a_b = {(a, b) for a in set_1 for b in set_2}
-cartesian_product_b_a = {(a, b) for a in set_2 for b in set_1}
+cartesian_product_a_b = {(a, b) for a in sorted(set_1) for b in sorted(set_2)}
+cartesian_product_b_a = {(a, b) for a in sorted(set_2) for b in sorted(set_1)}
 if set_3:
-    cartesian_product_a_c =  {(a, b) for a in set_1 for b in set_3}
-    cartesian_product_c_a =  {(a, b) for a in set_3 for b in set_1}
-    cartesian_product_b_c =  {(a, b) for a in set_2 for b in set_3}
-    cartesian_product_c_b =  {(a, b) for a in set_3 for b in set_2}
+    cartesian_product_a_c =  {(a, b) for a in sorted(set_1) for b in sorted(set_3)}
+    cartesian_product_c_a =  {(a, b) for a in sorted(set_3) for b in sorted(set_1)}
+    cartesian_product_b_c =  {(a, b) for a in sorted(set_2) for b in sorted(set_3)}
+    cartesian_product_c_b =  {(a, b) for a in sorted(set_3) for b in sorted(set_2)}
 
 
 # Print the results of the operations
 
 st.subheader("Set theory analysis report:")
-st.write("Union:", union)
-st.write("Intersection:", intersection)
-st.write("Proper subset of 1 and 2:", set_1 < set_2)
-st.write("Proper subset of 2 and 1:", set_2 < set_1)
+# length of set
+col1, col2, col3 = st.columns(3)
+col1.metric("Set 1 Length", len(set_1))
+col2.metric("Set 2 Length", len(set_2))
 if set_3:
-    st.write("Proper subset of Set 1 and Set 3:", set_1 < set(set_3))
-    st.write("Proper subset of Set 2 and Set 3:", set_2 < set(set_3))
-st.write("Cartesian product Set 1 x Set 2:", cartesian_product_a_b)
-st.write("Cartesian product Set 2 x Set 1", cartesian_product_b_a )
+    col3.metric("Set 3", len(set(set_3)))
+
+st.write("Union")
+st.info(f"{union}")
+if intersection:
+    st.info(f"Intersection:  {intersection}")
+else:
+    st.info(f"Intersection: No Intersection")
+
+st.info(f"Proper subset of 1 and 2: {set_1 < set_2}")
+st.info(f"Proper subset of 2 and 1: {set_2 < set_1}")
+if set_3:
+    st.success(f"Proper subset of Set 1 and Set 3:  {set_1 < set(set_3)}")
+    st.success(f"Proper subset of Set 2 and Set 3:  {set_2 < set(set_3)}")
+st.info(f"Cartesian product Set 1 x Set 2: {cartesian_product_a_b}")
+st.info(f"Cartesian product Set 2 x Set 1: {cartesian_product_b_a}" )
 if set_3 and any (set_3):
-    st.write("Cartesian product Set 1 x Set 3 :", cartesian_product_a_c)
-    st.write("Cartesian product Set 3 x Set 1", cartesian_product_c_a )
-    st.write("Cartesian product Set 2 x Set 3:", cartesian_product_b_c)
-    st.write("Cartesian product Set 3 x Set 2", cartesian_product_c_b)
+    st.success(f"Cartesian product Set 1 x Set 3 : {cartesian_product_a_c}")
+    st.success(f"Cartesian product Set 3 x Set 1: {cartesian_product_c_a}" )
+    st.success(f"Cartesian product Set 2 x Set 3: {cartesian_product_b_c}")
+    st.success(f"Cartesian product Set 3 x Set 2: {cartesian_product_c_b}")
 
 # do difference for set 3
 st.write("Difference", set_1 - set_2 if set_1 - set_2 else "No difference")
 
-# length of set
-st.write("Set 1 Length =", len(set_1))
-st.write("Set 2 Length =", len(set_2))
-if set_3:
-    st.write("|Set 3| =", len(set(set_3)))
+
 
 
 
