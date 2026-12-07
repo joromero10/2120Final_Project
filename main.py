@@ -3,50 +3,73 @@ from matplotlib_venn import venn2, venn3
 import matplotlib.pyplot as plt
 
 
-# Sidebar inputs for sets
 st.title("Sets Calculator")
 st.write("Enter a set of numbers, chars, or words to appear on the Venn diagram. You can enter either 2 or 3 sets.")
-st.sidebar.header("Input Sets: ALL MUST BE COMMA-SEPERATED")
-set_1 = set(st.sidebar.text_area("Set 1:").split(","))
-set_2 = set(st.sidebar.text_area("Set 2:").split(","))
-set_3 = st.sidebar.text_area("Set 3 (optional):", "").split(",")
-# add add button and remove button for future sets
-# TO DO: WRITE THIS CODE
+
+# Side Bar 
+st.sidebar.header("Input Sets: (ALL MUST BE COMMA-SEPERATED)")
+set_1 = {
+    item.strip()
+    for item in st.sidebar.text_area("Set 1:").split(",")
+    if item.strip()
+}
+
+set_2 = {
+    item.strip()
+    for item in st.sidebar.text_area("Set 2:").split(",")
+    if item.strip()
+}
+
+set_3 = {
+    item.strip()
+    for item in st.sidebar.text_area("Set 3 (optional):", "").split(",")
+    if item.strip()
+}
+
+#  Error handaler if sets 1 & 2 are emopty
+if not set_1 or not set_2:
+    st.warning("🖋️ Please enter an input in the set 1 or 2 fields to get started.")
+    st.stop()
+
 
 
 # Generate Venn diagram
 
 fig, ax = plt.subplots()
-if set_3 and any(set_3):
+
+# Load set 3 venn diagram if it's inputted 
+
+if set_3:
     venn3([set_1, set_2, set(set_3)], ('Set 1', 'Set 2', 'Set 3'), ax=ax)
 else:
-    venn2([set_1, set_2], ('Set 1', 'Set 2'), ax=ax)
+    v = venn2([set_1, set_2], ('Set 1', 'Set 2'), ax=ax)
+
 
 # Display the diagram
 
 st.pyplot(fig)
 
-# operations of union, intersection and cartesion product. 
+# Operations of union, intersection and cartesion product. 
 
 union = set_1 | set_2 | set(set_3) if set_3 and any(set_3) else set_1 | set_2
 intersection = set_1 & set_2 & set(set_3) if set_3 and any(set_3) else set_1 & set_2
 cartesian_product_a_b = {(a, b) for a in set_1 for b in set_2}
 cartesian_product_b_a = {(a, b) for a in set_2 for b in set_1}
-if set_3 and any(set_3):
+if set_3:
     cartesian_product_a_c =  {(a, b) for a in set_1 for b in set_3}
     cartesian_product_c_a =  {(a, b) for a in set_3 for b in set_1}
     cartesian_product_b_c =  {(a, b) for a in set_2 for b in set_3}
     cartesian_product_c_b =  {(a, b) for a in set_3 for b in set_2}
 
 
-# print the results of the operants
+# Print the results of the operations
 
-st.write("Set theory analysis report:")
+st.subheader("Set theory analysis report:")
 st.write("Union:", union)
 st.write("Intersection:", intersection)
 st.write("Proper subset of 1 and 2:", set_1 < set_2)
 st.write("Proper subset of 2 and 1:", set_2 < set_1)
-if set_3 and any(set_3):
+if set_3:
     st.write("Proper subset of Set 1 and Set 3:", set_1 < set(set_3))
     st.write("Proper subset of Set 2 and Set 3:", set_2 < set(set_3))
 st.write("Cartesian product Set 1 x Set 2:", cartesian_product_a_b)
@@ -57,18 +80,15 @@ if set_3 and any (set_3):
     st.write("Cartesian product Set 2 x Set 3:", cartesian_product_b_c)
     st.write("Cartesian product Set 3 x Set 2", cartesian_product_c_b)
 
-
+# do difference for set 3
 st.write("Difference", set_1 - set_2 if set_1 - set_2 else "No difference")
 
+# length of set
 st.write("Set 1 Length =", len(set_1))
 st.write("Set 2 Length =", len(set_2))
-if set_3 and any(set_3):
+if set_3:
     st.write("|Set 3| =", len(set(set_3)))
 
-
-
-
-    
 
 
 # Credits 
@@ -81,7 +101,6 @@ with st.divider():
 
 # to do write CSS for app
 
-# write formal documentation
 
 
 
